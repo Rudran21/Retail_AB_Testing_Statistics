@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "n_rows": 1000,
+    "seed": 20240101,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "n_simulations": 5000
+  },
+  "baseline": {
+    "metric": "quantity",
+    "mean": 2.514,
+    "sd": 1.1327343409145356,
+    "n_per_arm": 500
+  },
+  "audit": {
+    "uniformity_p": 0.7453400615839563,
+    "categorical": {
+      "gender": {
+        "p_value": 0.7971755080618474,
+        "cramers_v": 0.03188804263482979
+      },
+      "category": {
+        "p_value": 0.4635581471948095,
+        "cramers_v": 0.05314904129667254
+      },
+      "price_tier": {
+        "p_value": 0.057015671484576244,
+        "cramers_v": 0.08672497831221457
+      }
+    },
+    "continuous": {
+      "age": {
+        "pearson_r": -0.02373657887848424,
+        "pearson_p": 0.4533851931885079
+      },
+      "unit_price": {
+        "pearson_r": 0.017501280115958674,
+        "pearson_p": 0.5804077573294506
+      }
+    },
+    "cv_r2": -0.07331817053141614,
+    "verdict": {
+      "outcome_is_uniform": true,
+      "outcome_independent_of_all_covariates": true,
+      "assortment_is_structured": false,
+      "supports_causal_analysis": false
+    }
+  },
+  "figures": {
+    "outcome_distribution": "C:\\dev\\retail-experiment-design\\reports\\figures\\01_outcome_distribution.png",
+    "independence": "C:\\dev\\retail-experiment-design\\reports\\figures\\02_independence.png",
+    "power": "C:\\dev\\retail-experiment-design\\reports\\figures\\03_power_and_sample_size.png",
+    "null_calibration": "C:\\dev\\retail-experiment-design\\reports\\figures\\04_null_calibration.png",
+    "power_recovery": "C:\\dev\\retail-experiment-design\\reports\\figures\\05_power_recovery.png",
+    "peeking": "C:\\dev\\retail-experiment-design\\reports\\figures\\06_peeking.png",
+    "breakeven": "C:\\dev\\retail-experiment-design\\reports\\figures\\07_breakeven.png"
+  },
+  "power": {
+    "mde": {
+      "n_per_arm": 500,
+      "cohens_d": 0.17735842172853925,
+      "absolute": 0.20089997494231915,
+      "relative": 0.07991248008843245
+    },
+    "power_at_lifts": {
+      "2%": 0.10794515115114305,
+      "3%": 0.18318015857624392,
+      "5%": 0.4180854717349668,
+      "10%": 0.9389295986323625
+    },
+    "n_required": {
+      "2%": 7969,
+      "3%": 3542,
+      "5%": 1276,
+      "10%": 320
+    }
+  },
+  "null_calibration": {
+    "n_sims": 5000,
+    "false_positive_rate": 0.0544,
+    "expected": 0.05,
+    "ks_uniform_p": 0.303724151491123
+  },
+  "power_recovery": {
+    "2%": {
+      "simulated_power": 0.1115,
+      "analytic_power": 0.10794515115114305,
+      "mean_recovered_lift": 0.02098581751326566
+    },
+    "5%": {
+      "simulated_power": 0.407,
+      "analytic_power": 0.4180854717349668,
+      "mean_recovered_lift": 0.05041305373486148
+    },
+    "10%": {
+      "simulated_power": 0.903,
+      "analytic_power": 0.9389295986323625,
+      "mean_recovered_lift": 0.0998892486612821
+    }
+  },
+  "peeking": {
+    "n_sims": 3000,
+    "n_looks": 10,
+    "alpha": 0.05,
+    "fpr_with_peeking": 0.19866666666666666,
+    "fpr_single_look": 0.057666666666666665,
+    "inflation_factor": 3.445086705202312
+  },
+  "peeking_by_looks": {
+    "1": 0.058666666666666666,
+    "2": 0.094,
+    "5": 0.14733333333333334,
+    "10": 0.198,
+    "20": 0.248
+  },
+  "cuped": {
+    "rho=0.3": {
+      "variance_reduction": 0.07520981784711123,
+      "effective_sample_multiplier": 1.081326358452492
+    },
+    "rho=0.5": {
+      "variance_reduction": 0.21424009574330483,
+      "effective_sample_multiplier": 1.272653382518887
+    },
+    "rho=0.7": {
+      "variance_reduction": 0.5012196382084488,
+      "effective_sample_multiplier": 2.0048904820713793
+    },
+    "rho=0.9": {
+      "variance_reduction": 0.8092945477319582,
+      "effective_sample_multiplier": 5.243688568455149
+    }
+  },
+  "economics": {
+    "breakeven_lift": {
+      "margin=30%": {
+        "5%": 0.2,
+        "10%": 0.5000000000000001,
+        "15%": 1.0,
+        "20%": 2.0000000000000004,
+        "25%": 5.000000000000001,
+        "30%": Infinity
+      },
+      "margin=40%": {
+        "5%": 0.14285714285714285,
+        "10%": 0.3333333333333333,
+        "15%": 0.6,
+        "20%": 1.0,
+        "25%": 1.6666666666666665,
+        "30%": 2.999999999999999
+      },
+      "margin=50%": {
+        "5%": 0.11111111111111112,
+        "10%": 0.25,
+        "15%": 0.4285714285714286,
+        "20%": 0.6666666666666667,
+        "25%": 1.0,
+        "30%": 1.4999999999999998
+      }
+    }
+  },
+  "worked_decision": {
+    "observed_lift": -0.018912529550827267,
+    "ci": [
+      -0.07431913136119764,
+      0.036494072259543105
+    ],
+    "decision": "DO NOT SHIP",
+    "breakeven_lift": 0.3333333333333333,
+    "rationale": "The entire confidence interval (-7.4% to +3.6%) falls short of the +33.3% break-even lift. The promotion erodes margin faster than it builds volume."
+  }
+}
